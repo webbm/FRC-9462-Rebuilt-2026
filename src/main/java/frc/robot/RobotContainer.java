@@ -4,13 +4,17 @@
 
 package frc.robot;
 
+import frc.robot.Constants.IntakeConstants;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
 import frc.robot.commands.HelloWorldAuto;
 import frc.robot.commands.HelloWorldTeleop;
 import frc.robot.subsystems.ExampleSubsystem;
+import frc.robot.subsystems.IntakeSubsystem;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -23,6 +27,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
+  private final IntakeSubsystem m_intakeSubsystem = new IntakeSubsystem();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
@@ -35,6 +40,18 @@ public class RobotContainer {
 
     // Set default command for teleop - HelloWorldTeleop will run continuously
     m_exampleSubsystem.setDefaultCommand(new HelloWorldTeleop(m_exampleSubsystem));
+
+    // Default intake control: right trigger forward, left trigger reverse
+    m_intakeSubsystem.setDefaultCommand(
+        new RunCommand(
+            () -> {
+              double speed =
+                  m_driverController.getRightTriggerAxis()
+                      - m_driverController.getLeftTriggerAxis();
+              speed = MathUtil.applyDeadband(speed, IntakeConstants.kDeadband);
+              m_intakeSubsystem.run(speed * IntakeConstants.kMaxOutput);
+            },
+            m_intakeSubsystem));
   }
 
   /**

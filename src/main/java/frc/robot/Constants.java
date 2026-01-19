@@ -16,4 +16,12 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+  public static class IntakeConstants {
+    public static final int kMotorCanId = 3;
+    public static final boolean kMotorInverted = false;
+    public static final int kCurrentLimitAmps = 40;
+    public static final double kMaxOutput = 0.8;
+    public static final double kDeadband = 0.05;
+  }
 }
