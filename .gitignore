@@ -169,7 +169,6 @@ out/
 .fleet
 
 # WPILib
-.wpilib/
 *.wpilog
 simgui-ds.json
 
